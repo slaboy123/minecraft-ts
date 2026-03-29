@@ -1,0 +1,217 @@
+/* ===================== DESIGN TOKENS ===================== */
+:root {
+  /* Cores */
+  --color-bg-primary: #0f172a;
+  --color-bg-secondary: #020617;
+  --color-bg-surface: #1e293b;
+  --color-accent: #22c55e;
+  --color-accent-hover: #16a34a;
+  --color-text-primary: #ffffff;
+  --color-text-muted: #cbd5f5;
+
+  /* Tipografia */
+  --font-family-base: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-size-base: clamp(14px, 1vw, 16px);
+  --font-size-lg: clamp(20px, 2vw, 28px);
+  --font-size-xl: clamp(28px, 4vw, 48px);
+
+  /* Espaçamento */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+
+  /* Layout */
+  --max-width: 1200px;
+  --radius-md: 10px;
+
+  /* Efeitos */
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.3s ease;
+}
+
+/* ===================== RESET ===================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===================== LAYOUT BASE ===================== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-sm);
+}
+
+/* ===================== HEADER ===================== */
+header {
+  background: black;
+  padding: var(--space-sm);
+}
+
+header .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+header h1 {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+/* ===================== NAV ===================== */
+nav {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav a {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  transition: var(--transition-fast);
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--color-accent);
+  transition: var(--transition-fast);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-xl) var(--space-sm);
+  background: url('https://wallpaperaccess.com/full/171177.jpg') center/cover no-repeat;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h2 {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-sm);
+}
+
+.hero p {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+/* ===================== BUTTON ===================== */
+button {
+  padding: var(--space-sm) var(--space-md);
+  font-size: 1rem;
+  background: var(--color-accent);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+button:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+/* ===================== FEATURES ===================== */
+.features {
+  padding: var(--space-xl) var(--space-sm);
+  text-align: center;
+}
+
+.features h2 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-lg);
+}
+
+/* GRID ESCALÁVEL */
+.cards {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* CARD COMPONENT */
+.card {
+  background: var(--color-bg-surface);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  margin-bottom: var(--space-xs);
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--color-bg-secondary);
+  padding: var(--space-md);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* ===================== RESPONSIVO ===================== */
+@media (min-width: 768px) {
+  header .container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  nav {
+    justify-content: flex-end;
+  }
+}
+
+/* ===================== ACESSIBILIDADE ===================== */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
